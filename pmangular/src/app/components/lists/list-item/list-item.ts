@@ -5,10 +5,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ProductQuantity, validProductAmount } from '../../ingredients/product-quantity/product-quantity';
+import { IngredientImage } from '../../../core/ingredient-image/ingredient-image';
 
 @Component({
   selector: 'app-list-item',
-  imports: [MatIconModule, MatButtonModule, MatTooltipModule, MatCheckboxModule, ProductQuantity],
+  imports: [MatIconModule, MatButtonModule, MatTooltipModule, MatCheckboxModule, ProductQuantity, IngredientImage],
   templateUrl: './list-item.html',
   styleUrl: './list-item.css',
 })

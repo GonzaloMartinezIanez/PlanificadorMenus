@@ -18,6 +18,7 @@
 }
 
 .shopping-list-item > mat-checkbox,
+.shopping-list-item-image,
 .shopping-list-item-actions,
 .shopping-list-item-edit,
 .shopping-list-item-delete {

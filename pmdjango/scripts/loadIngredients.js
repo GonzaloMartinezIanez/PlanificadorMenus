@@ -120,7 +120,7 @@ async function loadProducts() {
           reference_price: Number(product.price_instructions.reference_price),
           unit_price: Number(product.price_instructions.unit_price),
           unit_size: Number(product.price_instructions.unit_size),
-          image: product.thumbnail.replaceAll('h=300&w=300', 'h=100&w=100'),
+          image: product.thumbnail.replaceAll('h=100&w=100', 'h=300&w=300'),
         });
       });
     });

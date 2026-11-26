@@ -78,6 +78,7 @@
               <div class="recipe-form-ingredients-info">
                 @if (ingredient.get('image')?.value) {
                   <img
+                    appIngredientImage
                     [src]="ingredient.get('image')?.value"
                     [alt]="ingredient.get('name')?.value"
                     width="100"

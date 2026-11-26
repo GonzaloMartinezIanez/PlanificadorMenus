@@ -117,6 +117,12 @@ con `app-loading-status` para evitar parpadeos y saltos de altura durante la pet
 
 ## Selección de productos y cantidades
 
+Las imágenes de ingredientes abren un visor ampliado al pulsarlas, también con
+Enter o Espacio. La directiva compartida `core/ingredient-image/` se utiliza en
+buscadores, recetas y lista de la compra; en la lista no cambia el estado comprado.
+El visor conserva la proporción de la imagen y permite cerrar con el botón,
+Escape o tocando fuera, restaurando el foco en la miniatura.
+
 Los selectores de productos y recetas ocupan toda la ventana hasta 640 px,
 también al girar el dispositivo. `PickerDialogService` añade una entrada temporal
 al historial con `?picker=ingredients` o `?picker=recipes`: Atrás cierra el selector

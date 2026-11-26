@@ -16,6 +16,7 @@ import { RecipeRating } from '../recipe-rating/recipe-rating';
 import { ConfirmDialog } from '../../../core/confirm-dialog/confirm-dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { FavoriteButton } from '../../../core/favorite-button/favorite-button';
+import { IngredientImage } from '../../../core/ingredient-image/ingredient-image';
 
 @Component({
   selector: 'app-recipe-detail',
@@ -31,6 +32,7 @@ import { FavoriteButton } from '../../../core/favorite-button/favorite-button';
     RecipeRating,
     MatSelectModule,
     FavoriteButton,
+    IngredientImage,
   ],
   templateUrl: './recipe-detail.html',
   styleUrl: './recipe-detail.css',

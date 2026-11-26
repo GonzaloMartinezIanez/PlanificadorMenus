@@ -80,7 +80,7 @@
         @for (ingredient of recipe()!.ingredients; track ingredient.id_ingredient) {
           <li class="recipe-detail-ingredient">
             @if (ingredient.image) {
-              <img [src]="ingredient.image" [alt]="ingredient.name" width="100" height="100" />
+              <img appIngredientImage [src]="ingredient.image" [alt]="ingredient.name" width="100" height="100" />
             }
             <p>
               {{ ingredient.name }}

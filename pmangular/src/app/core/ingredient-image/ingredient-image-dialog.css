@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+  padding: var(--app-space-4);
+  gap: var(--app-space-4);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+}
+h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+button {
+  flex-shrink: 0;
+}
+img {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: 70dvh;
+  object-fit: contain;
+}

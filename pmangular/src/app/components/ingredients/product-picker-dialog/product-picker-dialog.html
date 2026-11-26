@@ -41,7 +41,7 @@
         <div class="product-details">
           <div class="product-heading">
             @if (product.image) {
-              <img [src]="product.image" alt="" width="80" height="80" />
+              <img appIngredientImage [src]="product.image" [alt]="product.name" width="80" height="80" />
             }
             <h3>{{ product.name }}</h3>
           </div>

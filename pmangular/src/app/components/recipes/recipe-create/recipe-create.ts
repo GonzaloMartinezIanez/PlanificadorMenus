@@ -21,6 +21,7 @@ import {
 } from '../../ingredients/product-picker-dialog/product-picker-dialog';
 import { of } from 'rxjs';
 import { PickerDialogService } from '../../../services/picker-dialog.service';
+import { IngredientImage } from '../../../core/ingredient-image/ingredient-image';
 
 @Component({
   selector: 'app-recipe-create',
@@ -34,6 +35,7 @@ import { PickerDialogService } from '../../../services/picker-dialog.service';
     MatSnackBarModule,
     MatIconModule,
     ProductQuantity,
+    IngredientImage,
   ],
   templateUrl: './recipe-create.html',
   styleUrl: './recipe-create.css',

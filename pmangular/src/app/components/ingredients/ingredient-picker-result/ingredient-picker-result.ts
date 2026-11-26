@@ -4,10 +4,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Ingredient } from '../../../models/ingredient';
 import { MatCardModule } from '@angular/material/card';
 import { FavoriteButton } from '../../../core/favorite-button/favorite-button';
+import { IngredientImage } from '../../../core/ingredient-image/ingredient-image';
 
 @Component({
   selector: 'app-ingredient-picker-result',
-  imports: [MatButtonModule, MatCardModule, MatTooltipModule, FavoriteButton],
+  imports: [MatButtonModule, MatCardModule, MatTooltipModule, FavoriteButton, IngredientImage],
   templateUrl: './ingredient-picker-result.html',
   styleUrl: './ingredient-picker-result.css',
 })

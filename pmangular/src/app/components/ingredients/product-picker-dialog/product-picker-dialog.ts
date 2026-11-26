@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { finalize, Observable } from 'rxjs';
 import { Ingredient } from '../../../models/ingredient';
 import { IngredientPicker } from '../ingredient-picker/ingredient-picker';
+import { IngredientImage } from '../../../core/ingredient-image/ingredient-image';
 import { ProductQuantity, productUnit, validProductAmount } from '../product-quantity/product-quantity';
 
 export interface ProductSelection {
@@ -20,7 +21,7 @@ export interface ProductPickerData {
 
 @Component({
   selector: 'app-product-picker-dialog',
-  imports: [IngredientPicker, ProductQuantity, MatButtonModule, MatIconModule],
+  imports: [IngredientPicker, ProductQuantity, MatButtonModule, MatIconModule, IngredientImage],
   templateUrl: './product-picker-dialog.html',
   styleUrl: './product-picker-dialog.css',
 })

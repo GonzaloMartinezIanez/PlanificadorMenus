@@ -136,6 +136,10 @@ img {
   color: var(--app-color-text-muted);
 }
 
+img[appIngredientImage] {
+  cursor: zoom-in;
+}
+
 .ingredient-dialog {
   display: flex;
   flex-direction: column;
