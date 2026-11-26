@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
 import { MenuModel } from '../../../../models/menu';
 import { Recipe } from '../../../../models/recipe';
 import { RecipeSearch } from '../../../recipes/recipe-search/recipe-search';
+import { PickerDialogService } from '../../../../services/picker-dialog.service';
 
 @Component({
   selector: 'app-day-mealtime',
@@ -19,6 +20,7 @@ export class DayMealtime {
   @ViewChild('recipeSearchDialog') recipeSearchDialog!: TemplateRef<unknown>;
 
   dialog = inject(MatDialog);
+  private readonly pickerDialog = inject(PickerDialogService);
 
   @Input() title = '';
   @Input() time = '';
@@ -32,10 +34,12 @@ export class DayMealtime {
     if (this.readOnly) return;
     const dialogRef = this.dialog.open(this.recipeSearchDialog, {
       width: '95vw',
-      maxWidth: '95vw',
+      maxWidth: '100vw',
       height: '90vh',
-      maxHeight: '90vh',
+      maxHeight: '100dvh',
+      closeOnNavigation: false,
     });
+    this.pickerDialog.connect(dialogRef, 'recipes');
 
     dialogRef.afterClosed().subscribe({
       next: (recipe: Recipe | undefined) => {

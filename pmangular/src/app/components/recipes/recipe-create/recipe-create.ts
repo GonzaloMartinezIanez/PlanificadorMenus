@@ -20,6 +20,7 @@ import {
   ProductSelection,
 } from '../../ingredients/product-picker-dialog/product-picker-dialog';
 import { of } from 'rxjs';
+import { PickerDialogService } from '../../../services/picker-dialog.service';
 
 @Component({
   selector: 'app-recipe-create',
@@ -44,6 +45,7 @@ export class RecipeCreate implements OnInit {
   recipeService = inject(RecipeService);
   snackBar = inject(MatSnackBar);
   dialog = inject(MatDialog);
+  private readonly pickerDialog = inject(PickerDialogService);
   changeDetectorRef = inject(ChangeDetectorRef);
   private destroyRef = inject(DestroyRef);
   private pickerRef?: MatDialogRef<ProductPickerDialog>;
@@ -223,9 +225,10 @@ export class RecipeCreate implements OnInit {
   openIngredientPicker() {
     const ref = this.dialog.open(ProductPickerDialog, {
       width: '75rem',
-      maxWidth: '96vw',
+      maxWidth: '100vw',
       height: '92dvh',
-      maxHeight: '96dvh',
+      maxHeight: '100dvh',
+      closeOnNavigation: false,
       ariaLabelledBy: 'product-picker-title',
       data: {
         mode: 'recipe',
@@ -245,6 +248,7 @@ export class RecipeCreate implements OnInit {
         },
       } satisfies ProductPickerData,
     });
+    this.pickerDialog.connect(ref, 'ingredients');
     this.pickerRef = ref;
     ref
       .afterClosed()

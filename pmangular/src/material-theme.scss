@@ -161,6 +161,14 @@ html {
   );
 }
 
+.app-picker-fullscreen {
+  @include mat.dialog-overrides(
+    (
+      container-shape: 0,
+    )
+  );
+}
+
 .snackbar-error {
   @include mat.snack-bar-overrides(
     (

@@ -20,6 +20,7 @@ import { ConfirmDialog } from '../../core/confirm-dialog/confirm-dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RealtimeService } from '../../services/realtime.service';
 import { ShoppingListState } from '../../services/shopping-list-state.service';
+import { PickerDialogService } from '../../services/picker-dialog.service';
 
 @Component({
   selector: 'app-list',
@@ -33,6 +34,7 @@ export class List implements OnInit {
   listService = inject(ListService);
   ingredientService = inject(IngredientService);
   dialog = inject(MatDialog);
+  private readonly pickerDialog = inject(PickerDialogService);
   private snackBar = inject(MatSnackBar);
   private destroyRef = inject(DestroyRef);
   private pickerRef?: MatDialogRef<ProductPickerDialog>;
@@ -271,9 +273,10 @@ export class List implements OnInit {
     if (!groupCode) return;
     const ref = this.dialog.open(ProductPickerDialog, {
       width: '75rem',
-      maxWidth: '96vw',
+      maxWidth: '100vw',
       height: '92dvh',
-      maxHeight: '96dvh',
+      maxHeight: '100dvh',
+      closeOnNavigation: false,
       ariaLabelledBy: 'product-picker-title',
       data: {
         mode: 'list',
@@ -292,6 +295,7 @@ export class List implements OnInit {
             ),
       } satisfies ProductPickerData,
     });
+    this.pickerDialog.connect(ref, 'ingredients');
     this.pickerRef = ref;
     ref
       .afterClosed()

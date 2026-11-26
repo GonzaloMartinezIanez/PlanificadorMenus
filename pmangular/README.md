@@ -117,6 +117,13 @@ con `app-loading-status` para evitar parpadeos y saltos de altura durante la pet
 
 ## Selección de productos y cantidades
 
+Los selectores de productos y recetas ocupan toda la ventana hasta 640 px,
+también al girar el dispositivo. `PickerDialogService` añade una entrada temporal
+al historial con `?picker=ingredients` o `?picker=recipes`: Atrás cierra el selector
+y conserva la pantalla de origen. El parámetro describe una sesión de diálogo;
+no es un enlace para restaurar la selección al recargar. Los tooltips no capturan
+gestos táctiles; las etiquetas accesibles se conservan y el ratón muestra la ayuda.
+
 `components/ingredients/product-picker-dialog/` es el diálogo compartido por la
 lista y el formulario de recetas. Conserva el buscador, las categorías y el scroll
 al añadir; en escritorio muestra resultados y cantidad a los lados y en móvil el
